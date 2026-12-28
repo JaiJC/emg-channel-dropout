@@ -1,0 +1,28 @@
+HEADLINE: On the 12 participants without limb difference the channel-count result reproduces, offline error of 34.2, 18.2 and 11.1 percent at 4, 8 and 16 channels against the published 25.57, 16.39 and 9.25, but the advantage is fragile: one dead electrode costs the 16-channel system 17.7 points and puts it at 28.9 percent, worse than a healthy 8-channel system at 18.2 percent, and three dead contacts take it to 51.3 percent, so a system built on 16 electrodes needs a way to notice and ignore a lost contact before the extra channels pay for themselves in daily use.
+
+Reproduction of the published offline error rates (averaged over the three feature sets)
+   4 channels   34.18%   (paper: 25.57%)
+   8 channels   18.18%   (paper: 16.39%)
+  16 channels   11.12%   (paper: 9.25%)
+Reproduction by feature set (averaged over the three channel counts)
+  MRV           26.46%   (paper: 23.38%)
+  TD            19.61%   (paper: 14.59%)
+  TDAR          17.41%   (paper: 13.25%)
+  training on the calibration session, testing on the session recorded over an hour later
+
+The test the paper does not run: kill electrodes at test time
+  channels  feature set   intact   1 dead   2 dead   3 dead
+         8  MRV          24.06%   42.65%   53.78%   60.83%
+         8  TD           16.18%   51.41%   66.00%   73.20%
+         8  TDAR         14.30%   47.99%   62.88%   70.99%
+        16  MRV          14.71%   28.26%   36.93%   44.98%
+        16  TD            9.83%   32.17%   47.31%   57.75%
+        16  TDAR          8.83%   26.14%   41.17%   51.09%
+  cost per dead electrode, averaged over feature sets
+     8-channel system   +16.72 points
+    16-channel system   +13.38 points
+  16 channels with 3 dead   51.27%   against   8 healthy channels   18.18%
+
+Groups held out: whole participants are never pooled, each model is fitted and scored inside one
+participant, and the test data come from a separate session recorded over an hour after training,
+so no window from a training repetition appears in any test score.
